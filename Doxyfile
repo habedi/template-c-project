@@ -5,7 +5,7 @@
 # Project related settings
 #---------------------------------------------------------------------------
 PROJECT_NAME       = "My Project"
-OUTPUT_DIRECTORY   = doc
+OUTPUT_DIRECTORY   = docs
 CREATE_SUBDIRS     = NO
 
 #---------------------------------------------------------------------------

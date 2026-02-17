@@ -25,7 +25,7 @@ TEST_DIR  := test
 BIN_DIR   := bin
 LIB_DIR   := lib
 TARGET_DIR:= obj
-DOC_DIR   := doc
+DOC_DIR   := docs
 
 # Names and Files
 BINARY_NAME   := main
@@ -141,8 +141,8 @@ lint: ## Run cppcheck and clang-tidy
 		echo "clang-tidy not found. Skipping."; \
 	fi
 
-.PHONY: doc
-doc: ## Generate documentation with Doxygen
+.PHONY: docs
+docs: ## Generate documentation with Doxygen
 	@echo "Generating documentation..."
 	doxygen Doxyfile
 
