@@ -55,8 +55,8 @@ $(BIN_DIR) $(TARGET_DIR) $(LIB_DIR):
 .DEFAULT_GOAL := help
 
 .PHONY: help
-help: ## Show help message for each target (try: make -j4 help for parallel build suggestion)
-	@grep -E '^[a-zA-Z_-]+:.*?## .*$$' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "}; {printf "\033[36m%-30s\033[0m %s\n", $$1, $$2}'
+help: ## Show the help messages for all targets
+	@grep -E '^[a-zA-Z0-9_-]+:.*?## ' Makefile | awk 'BEGIN {FS = ":.*?## "}; {printf "  %-10s %s\n", $$1, $$2}'
 
 .PHONY: all
 all: build static shared ## Build everything
@@ -142,7 +142,7 @@ lint: ## Run cppcheck and clang-tidy
 	fi
 
 .PHONY: docs
-docs: ## Generate docs with Doxygen
+docs: ## Generate documentation with Doxygen
 	@echo "Generating documentation..."
 	doxygen Doxyfile
 
@@ -164,6 +164,18 @@ install-deps: ## Install system and development dependencies (for Debian-based O
 	@echo "Installing system dependencies..."
 	sudo apt-get update
 	sudo apt-get install -y gcc clang clang-format clang-tidy doxygen cppcheck valgrind gdb
+
+.PHONY: setup-hooks
+setup-hooks: ## Install Git hooks (pre-commit and pre-push)
+	@echo "Installing Git hooks..."
+	@pre-commit install --hook-type pre-commit
+	@pre-commit install --hook-type pre-push
+	@pre-commit install-hooks
+
+.PHONY: test-hooks
+test-hooks: ## Run Git hooks on all files manually
+	@echo "Running Git hooks..."
+	@pre-commit run --all-files
 
 # Include dependency files, if they exist.
 -include $(DEP_FILES)
