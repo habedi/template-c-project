@@ -165,5 +165,17 @@ install-deps: ## Install system and development dependencies (for Debian-based O
 	sudo apt-get update
 	sudo apt-get install -y gcc clang clang-format clang-tidy doxygen cppcheck valgrind gdb
 
+.PHONY: setup-hooks
+setup-hooks: ## Install Git hooks (pre-commit and pre-push)
+	@echo "Installing Git hooks..."
+	@pre-commit install --hook-type pre-commit
+	@pre-commit install --hook-type pre-push
+	@pre-commit install-hooks
+
+.PHONY: test-hooks
+test-hooks: ## Run Git hooks on all files manually
+	@echo "Running Git hooks..."
+	@pre-commit run --all-files
+
 # Include dependency files, if they exist.
 -include $(DEP_FILES)
